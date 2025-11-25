@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Clients</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2 style="color: #333; margin: 0;">Liste des clients</h2>
+        </div>
+
+        <div th:if="${success}" style="margin-bottom: 1.5rem; padding: 1rem; background-color: #d4edda; border: 1px solid #c3e6cb; border-radius: 4px; color: #155724;">
+            <strong>Succès :</strong> <span th:text="${success}"></span>
+        </div>
+
+        <div th:if="${error}" style="margin-bottom: 1.5rem; padding: 1rem; background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: 4px; color: #721c24;">
+            <strong>Erreur :</strong> <span th:text="${error}"></span>
+        </div>
+
+        <div th:if="${#lists.isEmpty(customers)}" style="padding: 2rem; text-align: center; background-color: #fff3cd; border-radius: 8px; color: #856404;">
+            <p>Aucun client trouvé.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+            <a th:each="customer : ${customers}"
+               th:href="@{/customers/{id}(id=${customer.customerId})}"
+               style="border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; background-color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-decoration: none; color: inherit; display: block; transition: transform 0.2s, box-shadow 0.2s;"
+               onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';"
+               onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 4px rgba(0,0,0,0.1)';">
+                <h3 th:text="${customer.name}" style="color: #007bff; margin-bottom: 0.5rem;"></h3>
+                <p style="margin: 0.5rem 0; color: #666;">
+                    <strong>ID :</strong> <span th:text="${customer.customerId}"></span>
+                </p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

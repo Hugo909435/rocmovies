@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Ajouter un film</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <h2 style="margin-bottom: 2rem; color: #333;">Ajouter un nouveau film</h2>
+
+        <div th:if="${error}" style="margin-bottom: 1.5rem; padding: 1rem; background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: 4px; color: #721c24;">
+            <strong>Erreur :</strong> <span th:text="${error}"></span>
+        </div>
+
+        <div style="max-width: 600px; margin: 0 auto; background-color: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <form th:action="@{/film/add}" th:object="${movie}" method="post">
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="title" style="display: block; margin-bottom: 0.5rem; font-weight: bold; color: #333;">
+                        Titre <span style="color: red;">*</span>
+                    </label>
+                    <input type="text" id="title" th:field="*{title}" required
+                           style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem;"
+                           placeholder="Exemple: Matrix">
+                    <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}"
+                          style="color: #dc3545; font-size: 0.875rem; display: block; margin-top: 0.25rem;"></span>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="style" style="display: block; margin-bottom: 0.5rem; font-weight: bold; color: #333;">
+                        Genre <span style="color: red;">*</span>
+                    </label>
+                    <select id="style" th:field="*{style}" required
+                            style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem;">
+                        <option value="">-- Sélectionner un genre --</option>
+                        <option th:each="styleOption : ${styles}"
+                                th:value="${styleOption.styleId}"
+                                th:text="${styleOption.styleName}"></option>
+                    </select>
+                    <span th:if="${#fields.hasErrors('style')}" th:errors="*{style}"
+                          style="color: #dc3545; font-size: 0.875rem; display: block; margin-top: 0.25rem;"></span>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="productionYear" style="display: block; margin-bottom: 0.5rem; font-weight: bold; color: #333;">
+                        Année de production <span style="color: red;">*</span>
+                    </label>
+                    <input type="number" id="productionYear" th:field="*{productionYear}" required min="1900" max="2024"
+                           style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem;"
+                           placeholder="Exemple: 1999">
+                    <span th:if="${#fields.hasErrors('productionYear')}" th:errors="*{productionYear}"
+                          style="color: #dc3545; font-size: 0.875rem; display: block; margin-top: 0.25rem;"></span>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="reference" style="display: block; margin-bottom: 0.5rem; font-weight: bold; color: #333;">
+                        Référence <span style="color: red;">*</span>
+                    </label>
+                    <input type="text" id="reference" th:field="*{reference}" required
+                           style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem;"
+                           placeholder="Format: FR-123456 ou USA-123456"
+                           pattern="^[A-Z]{2,3}-\d{6}$">
+                    <span th:if="${#fields.hasErrors('reference')}" th:errors="*{reference}"
+                          style="color: #dc3545; font-size: 0.875rem; display: block; margin-top: 0.25rem;"></span>
+                    <small style="color: #666; display: block; margin-top: 0.25rem;">
+                        Format: 2-3 lettres majuscules, tiret, 6 chiffres (ex: FR-889112, USA-003645)
+                    </small>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="productor" style="display: block; margin-bottom: 0.5rem; font-weight: bold; color: #333;">
+                        Producteur
+                    </label>
+                    <select id="productor" th:field="*{productor}"
+                            style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem;">
+                        <option value="">-- Aucun --</option>
+                        <option th:each="prod : ${productors}"
+                                th:value="${prod.productorId}"
+                                th:text="${prod.name}"></option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit"
+                            style="flex: 1; padding: 0.75rem; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; font-weight: bold;">
+                        Ajouter le film
+                    </button>
+                    <a th:href="@{/}"
+                       style="flex: 1; padding: 0.75rem; background-color: #6c757d; color: white; text-decoration: none; border-radius: 4px; text-align: center; display: flex; align-items: center; justify-content: center;">
+                        Annuler
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

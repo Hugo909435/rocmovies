@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title th:text="${movie.title}">Détails du film</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div style="margin-bottom: 1.5rem;">
+            <a th:href="@{/}" style="color: #007bff; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                <span>&larr;</span> Retour à l'accueil
+            </a>
+        </div>
+
+        <div style="background-color: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <h1 th:text="${movie.title}" style="color: #333; margin-bottom: 1.5rem;"></h1>
+
+            <div style="display: grid; gap: 1.5rem;">
+                <div>
+                    <h3 style="color: #666; margin-bottom: 0.5rem; font-size: 0.875rem; text-transform: uppercase;">Genre</h3>
+                    <span style="display: inline-block; padding: 0.5rem 1rem; background-color: #007bff; color: white; border-radius: 4px; font-size: 1rem;"
+                          th:text="${movie.style.styleName}">
+                    </span>
+                </div>
+
+                <div>
+                    <h3 style="color: #666; margin-bottom: 0.5rem; font-size: 0.875rem; text-transform: uppercase;">Année de production</h3>
+                    <p style="font-size: 1.25rem; color: #333; margin: 0;" th:text="${movie.productionYear}"></p>
+                </div>
+
+                <div th:if="${movie.productor != null}">
+                    <h3 style="color: #666; margin-bottom: 0.5rem; font-size: 0.875rem; text-transform: uppercase;">Producteur</h3>
+                    <p style="font-size: 1.25rem; color: #333; margin: 0;" th:text="${movie.productor.name}"></p>
+                </div>
+
+                <div>
+                    <h3 style="color: #666; margin-bottom: 0.5rem; font-size: 0.875rem; text-transform: uppercase;">Référence</h3>
+                    <p style="font-size: 1.25rem; color: #333; margin: 0; font-family: monospace;" th:text="${movie.reference}"></p>
+                </div>
+
+            
+            </div>
+
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #ddd; display: flex; gap: 1rem; align-items: center;">
+                <a th:href="@{/}"
+                   style="padding: 0.75rem 1.5rem; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">
+                    Retour à la liste
+                </a>
+                <form th:action="@{/film/delete/{id}(id=${movie.idMovie})}" method="post"
+                      onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce film ?');"
+                      style="margin: 0;">
+                    <button type="submit"
+                            style="padding: 0.75rem 1.5rem; background-color: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                        Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+package com.ndroc.rocmovies.config;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+import com.ndroc.rocmovies.entity.*;
+import com.ndroc.rocmovies.repository.*;
+
+@Component
+public class DataInitializer implements CommandLineRunner {
+
+    private final StyleRepository styleRepository;
+    private final ProductorRepository productorRepository;
+    private final ActorRepository actorRepository;
+    private final MovieRepository movieRepository;
+    private final RoleRepository roleRepository;
+    private final CustomerRepository customerRepository;
+    private final BorrowRepository borrowRepository;
+
+    public DataInitializer(
+            StyleRepository styleRepository,
+            ProductorRepository productorRepository,
+            ActorRepository actorRepository,
+            MovieRepository movieRepository,
+            RoleRepository roleRepository,
+            CustomerRepository customerRepository,
+            BorrowRepository borrowRepository) {
+        this.styleRepository = styleRepository;
+        this.productorRepository = productorRepository;
+        this.actorRepository = actorRepository;
+        this.movieRepository = movieRepository;
+        this.roleRepository = roleRepository;
+        this.customerRepository = customerRepository;
+        this.borrowRepository = borrowRepository;
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+        // Vérifier si des données existent déjà
+        if (styleRepository.count() > 0) {
+            System.out.println("Des données existent déjà, initialisation ignorée.");
+            return;
+        }
+
+        System.out.println("Initialisation des données...");
+
+        // Créer les styles
+        Style sf = styleRepository.save(new Style("Science-Fiction"));
+        Style action = styleRepository.save(new Style("Action"));
+        Style thriller = styleRepository.save(new Style("Thriller"));
+        Style drame = styleRepository.save(new Style("Drame"));
+
+        // Créer les producteurs
+        Productor warnerBros = productorRepository.save(new Productor("Warner Bros"));
+        Productor universal = productorRepository.save(new Productor("Universal Pictures"));
+        Productor paramount = productorRepository.save(new Productor("Paramount Pictures"));
+        Productor fox = productorRepository.save(new Productor("20th Century Fox"));
+
+        // Créer les acteurs
+        Actor leonardoDiCaprio = actorRepository.save(new Actor("DiCaprio", "Leonardo", LocalDate.of(1974, 11, 11)));
+        Actor tomHanks = actorRepository.save(new Actor("Hanks", "Tom", LocalDate.of(1956, 7, 9)));
+        Actor scarlettJohansson = actorRepository.save(new Actor("Johansson", "Scarlett", LocalDate.of(1984, 11, 22)));
+        Actor morganFreeman = actorRepository.save(new Actor("Freeman", "Morgan", LocalDate.of(1937, 6, 1)));
+        Actor matthewMcConaughey = actorRepository.save(new Actor("McConaughey", "Matthew", LocalDate.of(1969, 11, 4)));
+        Actor anneHathaway = actorRepository.save(new Actor("Hathaway", "Anne", LocalDate.of(1982, 11, 12)));
+
+        // Créer les films
+        Movie interstellar = new Movie("Interstellar", sf, 2014, "USA-000001");
+        interstellar.setProductor(paramount);
+        interstellar = movieRepository.save(interstellar);
+
+        Movie inception = new Movie("Inception", sf, 2010, "USA-000002");
+        inception.setProductor(warnerBros);
+        inception = movieRepository.save(inception);
+
+        Movie shutterIsland = new Movie("Shutter Island", thriller, 2010, "USA-000003");
+        shutterIsland.setProductor(paramount);
+        shutterIsland = movieRepository.save(shutterIsland);
+
+        Movie cloudAtlas = new Movie("Cloud Atlas", sf, 2012, "USA-000004");
+        cloudAtlas.setProductor(warnerBros);
+        cloudAtlas = movieRepository.save(cloudAtlas);
+
+        Movie sevenPounds = new Movie("Seven Pounds", drame, 2008, "USA-000005");
+        sevenPounds.setProductor(fox);
+        sevenPounds = movieRepository.save(sevenPounds);
+
+        // Créer les rôles
+        roleRepository.save(new Role(matthewMcConaughey, interstellar, "Cooper"));
+        roleRepository.save(new Role(anneHathaway, interstellar, "Brand"));
+
+        roleRepository.save(new Role(leonardoDiCaprio, inception, "Cobb"));
+
+        roleRepository.save(new Role(leonardoDiCaprio, shutterIsland, "Teddy Daniels"));
+
+        roleRepository.save(new Role(tomHanks, cloudAtlas, "Dr. Henry Goose"));
+
+        roleRepository.save(new Role(tomHanks, sevenPounds, "Ben Thomas"));
+
+        // Créer les clients
+        Customer client1 = customerRepository.save(new Customer("Jean Dupont"));
+        Customer client2 = customerRepository.save(new Customer("Marie Martin"));
+        Customer client3 = customerRepository.save(new Customer("Pierre Durand"));
+
+        // Créer les emprunts
+        borrowRepository.save(new Borrow(LocalDate.now().minusDays(5), client1, interstellar, "En cours"));
+        borrowRepository.save(new Borrow(LocalDate.now().minusDays(10), client2, inception, "Retourné"));
+        borrowRepository.save(new Borrow(LocalDate.now().minusDays(2), client3, shutterIsland, "En cours"));
+        borrowRepository.save(new Borrow(LocalDate.now().minusDays(15), client1, cloudAtlas, "Retourné"));
+
+        System.out.println("Données initialisées avec succès!");
+        System.out.println("- " + styleRepository.count() + " styles");
+        System.out.println("- " + productorRepository.count() + " producteurs");
+        System.out.println("- " + actorRepository.count() + " acteurs");
+        System.out.println("- " + movieRepository.count() + " films");
+        System.out.println("- " + roleRepository.count() + " rôles");
+        System.out.println("- " + customerRepository.count() + " clients");
+        System.out.println("- " + borrowRepository.count() + " emprunts");
+    }
+}
